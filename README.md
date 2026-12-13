@@ -56,7 +56,7 @@ Receipt `.orbit/receipts/INV-2026-0004.receipt.json` — checksum `ad0e7950e7f66
 | **Working product (30)** | `orbit demo` runs the whole flow against testnet in ~25 s and exits non-zero on any failure; every hash in the evidence table opens on Stellar Expert; `orbit verify` re-reads the chain. |
 | **Innovation (25)** | Per-invoice **muxed addresses** instead of memos for reconciliation, **strict-receive quotes from the DEX** instead of an FX feed, and **self-verifying receipts**; overpayments are returned as claimable balances rather than kept. |
 | **Market fit (25)** | Freelancers and small studios invoicing clients abroad: no wire fee, no card processor, no rate negotiated in a chat. One account, any number of invoices, a payment link a client can open. |
-| **Code quality (20)** | 84 offline tests, typed modules with a single responsibility each, an explicit failure-mode table in `docs/architecture.md`, and a CI workflow on Python 3.11/3.12. |
+| **Code quality (20)** | 85 offline tests, typed modules with a single responsibility each, an explicit failure-mode table in `docs/architecture.md`, and a CI workflow on Python 3.11/3.12. |
 
 ## The problem it solves
 
@@ -85,7 +85,7 @@ Orbit Invoice fixes both ends:
 
 ## What actually runs
 
-Everything below is exercised by the test suite (84 tests) and by the
+Everything below is exercised by the test suite (85 tests) and by the
 `orbit demo` run whose transactions are listed at the top of this README.
 
 | Capability | Status |
@@ -231,7 +231,7 @@ recorded on the invoice, so a receipt can show the payment and the refund.
 ## Tests
 
 ```bash
-python3 -m pytest -q     # 84 passed
+python3 -m pytest -q     # 85 passed
 ```
 
 The suite is offline by design: Horizon is replaced with a scripted fake that mirrors the
@@ -284,7 +284,7 @@ orbit/
   web.py         stdlib dashboard + JSON API
   cli.py         orbit <command>
   static/        dashboard HTML/CSS/JS
-tests/           84 offline tests + Horizon fake
+tests/           85 offline tests + Horizon fake
 scripts/         update_evidence.py (regenerates the table above)
 docs/            architecture.md, demo-script.md, submission.md
 AGENTS.md        how to run this repo without reading the CLI help

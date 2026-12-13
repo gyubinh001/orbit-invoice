@@ -65,7 +65,7 @@ and reversal risk, and without negotiating a rate in a chat window at 11 pm.
 * Stellar **classic** operations only — change trust, payment, manage sell offer,
   path payment strict receive. No Soroban contract, so a judge can reproduce everything
   with one `pip install` and one command.
-* 84 offline tests (`pytest`) with a scripted Horizon fake, covering quote selection and
+* 85 offline tests (`pytest`) with a scripted Horizon fake, covering quote selection and
   drift, reconciliation (wrong asset, partial payment, failed transaction, already-claimed
   hash, overpayment), receipt tampering, ledger/memo/destination/amount verification
   failures, the CLI lifecycle and the HTTP API.

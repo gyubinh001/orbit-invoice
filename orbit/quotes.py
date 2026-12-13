@@ -164,6 +164,21 @@ def wait_for_quote(
     raise last if last else NoPathError("no route")
 
 
+def quote_from_dict(payload: dict) -> Quote:
+    """Rebuild a stored quote (``Quote.as_dict``) — used to re-check an invoice page."""
+
+    return Quote(
+        send_asset=payload["send_asset"],
+        send_amount=Decimal(str(payload["send_amount"])),
+        destination_asset=payload["destination_asset"],
+        destination_amount=Decimal(str(payload["destination_amount"])),
+        path=tuple(payload.get("path") or []),
+        slippage_bps=int(payload.get("slippage_bps", DEFAULT_SLIPPAGE_BPS)),
+        quoted_at=payload.get("quoted_at")
+        or datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+    )
+
+
 def check_drift(previous: Quote, fresh: Quote, max_drift_bps: int = DEFAULT_MAX_DRIFT_BPS) -> None:
     """Raise :class:`QuoteDriftError` if the market moved too far between quotes."""
 

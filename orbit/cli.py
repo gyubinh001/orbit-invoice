@@ -23,7 +23,13 @@ from . import keys, payments, receipts, refunds
 from .config import Settings, load_settings
 from .demo import run_demo
 from .invoices import InvoiceError, InvoiceStore, create_invoice, payment_uri
-from .quotes import NoPathError, QuoteDriftError, check_drift, quote_to_deliver
+from .quotes import (
+    NoPathError,
+    QuoteDriftError,
+    check_drift,
+    quote_from_dict,
+    quote_to_deliver,
+)
 from .reconcile import reconcile_store
 
 
@@ -187,13 +193,10 @@ def cmd_pay(args: argparse.Namespace) -> int:
     client = keys.load(settings, args.role)
     payments.ensure_funded(server, settings, client)
 
-    previous = invoice.quote or None
     quote = quote_to_deliver(server, invoice.asset, invoice.amount, send_asset=args.with_asset)
-    if previous:
-        from .quotes import Quote
-
+    if invoice.quote:
         try:
-            check_drift(Quote(**{**previous, "send_amount": Decimal(previous["send_amount"]), "destination_amount": Decimal(previous["destination_amount"]), "path": tuple(previous["path"])}), quote)
+            check_drift(quote_from_dict(invoice.quote), quote)
         except QuoteDriftError as exc:
             print(f"stale quote: {exc}", file=sys.stderr)
             return 3

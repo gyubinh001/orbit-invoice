@@ -7,6 +7,7 @@ from orbit.quotes import (
     Quote,
     QuoteDriftError,
     check_drift,
+    quote_from_dict,
     quote_to_deliver,
 )
 from tests.conftest import account, FakeServer
@@ -75,6 +76,16 @@ def test_drift_beyond_limit_raises():
 def test_drift_between_assets_raises():
     with pytest.raises(QuoteDriftError):
         check_drift(_quote("30"), _quote("30", dest_asset="XLM"))
+
+
+def test_stored_quote_round_trips_through_dict():
+    original = quote_to_deliver(FakeServer(paths=[record("30.0")]), ASSET, "250")
+    restored = quote_from_dict(original.as_dict())
+    assert restored.send_amount == original.send_amount
+    assert restored.send_max == original.send_max
+    assert restored.destination_asset == original.destination_asset
+    assert restored.quoted_at == original.quoted_at
+    check_drift(original, restored)  # a stored quote compared with itself never drifts
 
 
 def test_quote_dict_is_json_ready():

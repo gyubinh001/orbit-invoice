@@ -43,7 +43,7 @@ python3 -m orbit serve --port 8765
 ## 5. Tests
 
 ```bash
-python3 -m pytest -q     # 84 passed
+python3 -m pytest -q     # 85 passed
 ```
 
 The tests never touch the network; `tests/conftest.py` contains the Horizon fake.
