@@ -101,6 +101,8 @@ receipt. `orbit verify <receipt>` prints six checks and `VERIFIED`.
   service.
 * Partial payments stay pending (deliberately — no false "paid"); refunds cover
   overpayments only, and there is no expiry on a refund balance yet.
+* Development started the day before the submission window opened (design, scaffolding,
+  tests); every transaction in the evidence table was made inside the window.
 * Local-currency (KRW) pricing is out of scope; it would need an oracle this project
   refuses to fake.
 

@@ -47,6 +47,13 @@ Receipt `.orbit/receipts/INV-2026-0004.receipt.json` — checksum `ad0e7950e7f66
 
 <!-- EVIDENCE:END -->
 
+**Build timeline, stated plainly.** Development started on 2026-12-13 (design, scaffolding,
+tests). The Full Orbit submission period opened 2026-12-14 16:00 UTC, and the evidence
+transactions above — together with the final build in this repository — come from runs made
+inside that period. Nothing here was submitted to another hackathon, and the repository
+contains no keys or secrets (`.orbit/` is git-ignored; the demo generates throwaway testnet
+keys locally).
+
 ---
 
 ## How it maps to the judging criteria
