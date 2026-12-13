@@ -21,7 +21,7 @@ from pathlib import Path
 
 from stellar_sdk import Keypair, Server
 
-from . import keys, payments, receipts
+from . import keys, payments, receipts, refunds
 from .assets import parse_asset, quantize_amount
 from .config import Settings
 from .invoices import InvoiceStore, create_invoice, payment_uri
@@ -190,7 +190,7 @@ def run_demo(
         note="trustline already existed" if client_trust is None else "created",
     )
     issuer_to_client = payments.issue_asset(
-        server, settings, run.issuer, run.client.public_key, run.asset, "40"
+        server, settings, run.issuer, run.client.public_key, run.asset, "100"
     )
     _step(run.evidence, "client funded with the invoice asset", tx_hash=issuer_to_client.hash)
     direct = payments.send_payment(
@@ -204,7 +204,31 @@ def run_demo(
     )
     _step(run.evidence, "direct payment submitted", tx_hash=direct.hash, ledger=direct.ledger)
 
-    # 7. reconcile + receipt -------------------------------------------------
+    # 7. an overpayment, refunded on chain ----------------------------------
+    invoice_over = create_invoice(
+        run.store,
+        amount="30",
+        asset=run.asset,
+        client="Mira Studio",
+        description="Icon set — four icons",
+    )
+    over_payment = payments.send_payment(
+        server,
+        settings,
+        run.client,
+        destination=invoice_over.payment_address(run.merchant.public_key),
+        asset=invoice_over.asset,
+        amount="45",
+        memo=invoice_over.memo(),
+    )
+    _step(
+        run.evidence,
+        "overpayment submitted (45 for a 30 invoice)",
+        tx_hash=over_payment.hash,
+        ledger=over_payment.ledger,
+    )
+
+    # 8. reconcile + receipt -------------------------------------------------
     changes = reconcile_store(server, run.store, run.merchant.public_key)
     for change in changes:
         _step(
@@ -215,6 +239,22 @@ def run_demo(
             tx_hash=change["tx_hash"],
         )
     run.evidence["settlements"] = changes
+
+    settled_over = run.store.get(invoice_over.number)
+    refund = refunds.create_refund(server, settings, run.merchant, settled_over, memo=settled_over.memo())
+    run.store.update(settled_over)
+    _step(
+        run.evidence,
+        "overpayment refunded as a claimable balance",
+        invoice=settled_over.number,
+        amount=refund["amount"],
+        tx_hash=refund["tx_hash"],
+        balance_id=refund["balance_id"],
+    )
+    claim = refunds.claim_refund(server, settings, run.client, settled_over)
+    settled_over.payment["refund"]["claimed_tx"] = claim.hash
+    run.store.update(settled_over)
+    _step(run.evidence, "refund claimed by the payer", invoice=settled_over.number, tx_hash=claim.hash)
 
     paid_invoice = run.store.get(invoice_xlm.number)
     receipt = receipts.build_receipt(
@@ -247,7 +287,7 @@ def run_demo(
     run.evidence["tx_hashes"] = tx_hashes
     run.evidence["explorer"] = [settings.explorer_tx(tx_hash) for tx_hash in tx_hashes]
     run.evidence["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    run.evidence["ok"] = verification["ok"] and len(changes) >= 2
+    run.evidence["ok"] = verification["ok"] and len(changes) >= 3 and bool(claim.hash)
 
     evidence_path = Path(os.environ.get("ORBIT_EVIDENCE", settings.home / "demo-evidence.json"))
     evidence_path.parent.mkdir(parents=True, exist_ok=True)

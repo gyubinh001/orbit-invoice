@@ -19,7 +19,7 @@ import sys
 import time
 from decimal import Decimal
 
-from . import keys, payments, receipts
+from . import keys, payments, receipts, refunds
 from .assets import parse_asset
 from .config import Settings, load_settings
 from .demo import run_demo
@@ -223,6 +223,45 @@ def cmd_pay(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_refund(args: argparse.Namespace) -> int:
+    """Merchant side: return an overpayment as a claimable balance."""
+
+    settings = _settings(args)
+    server = payments.server_for(settings)
+    store = _store(settings)
+    merchant = keys.load(settings, "merchant")
+    try:
+        invoice = store.get(args.number)
+        refund = refunds.create_refund(server, settings, merchant, invoice, memo=invoice.memo())
+    except (InvoiceError, refunds.RefundError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    store.update(invoice)
+    print(f"refunded {refund['amount']} {invoice.asset.split(':')[0]} to {refund['claimant']}")
+    print(f"balance  {refund['balance_id']}")
+    print(f"tx       {settings.explorer_tx(refund['tx_hash'])}")
+    return 0
+
+
+def cmd_claim(args: argparse.Namespace) -> int:
+    """Payer side: claim the refund left on an invoice."""
+
+    settings = _settings(args)
+    server = payments.server_for(settings)
+    store = _store(settings)
+    keypair = keys.load(settings, args.role)
+    try:
+        invoice = store.get(args.number)
+        result = refunds.claim_refund(server, settings, keypair, invoice)
+    except (InvoiceError, refunds.RefundError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    invoice.payment["refund"]["claimed_tx"] = result.hash
+    store.update(invoice)
+    print(f"claimed {invoice.payment['refund']['amount']} — {settings.explorer_tx(result.hash)}")
+    return 0
+
+
 def cmd_watch(args: argparse.Namespace) -> int:
     settings = _settings(args)
     server = payments.server_for(settings)
@@ -317,6 +356,15 @@ def build_parser() -> argparse.ArgumentParser:
     pay.add_argument("--role", default="client", choices=list(keys.ROLES))
     pay.add_argument("--dry-run", action="store_true")
     pay.set_defaults(func=cmd_pay)
+
+    refund = sub.add_parser("refund", help="return an overpayment as a claimable balance")
+    refund.add_argument("number")
+    refund.set_defaults(func=cmd_refund)
+
+    claim = sub.add_parser("claim", help="claim a refund left on an invoice (payer side)")
+    claim.add_argument("number")
+    claim.add_argument("--role", default="client", choices=list(keys.ROLES))
+    claim.set_defaults(func=cmd_claim)
 
     watch = sub.add_parser("watch", help="reconcile payments from Horizon")
     watch.add_argument("--once", action="store_true")

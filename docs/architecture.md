@@ -87,6 +87,15 @@ set is rebuilt from the store every run.
 `paid` vs `overpaid` is recorded, not corrected: the merchant sees the difference
 (`overpaid_by`) rather than the tool pretending the invoice matched exactly.
 
+## Refunds
+
+Overpayments are refunded with a claimable balance: the merchant deposits the excess and
+names the payer as the single claimant. The money leaves the merchant immediately (no
+accrued liability), the claimant needs no trustline change for an asset they already
+received, and the balance id is stored on the invoice so both directions appear in the
+receipt. The balance id is discovered through `/claimable_balances` because Horizon's
+operation record for `create_claimable_balance` does not carry it.
+
 ## Receipts
 
 A receipt is JSON with `schema`, the invoice snapshot, the settlement evidence, and a
@@ -113,6 +122,8 @@ there for anyone who prefers the explorer.
 | Partial payment | not matched (deliberate: no false "paid" status) |
 | Failed transaction | ignored (`transaction_successful` is false) |
 | Two invoices, one payment | claimed-hash set prevents double settlement |
+| Overpayment | recorded as `overpaid`, refunded as a claimable balance to the payer |
+| Refund already issued | second `orbit refund` refuses (idempotent per invoice) |
 | Edited receipt | checksum mismatch |
 | Corrupt store file | explicit `InvoiceError`, not silent data loss; writes are atomic via `os.replace` |
 

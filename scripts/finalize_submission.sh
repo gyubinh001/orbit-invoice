@@ -9,6 +9,9 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+# fresh state so invoice numbers start at INV-2026-0001 in the submitted evidence
+rm -rf .orbit
+
 echo "== 1/5  testnet demo (real transactions) =="
 python3 -m orbit demo
 

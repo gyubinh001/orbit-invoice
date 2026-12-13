@@ -43,6 +43,10 @@ Three pieces make the reconciliation work:
    from Horizon — a receipt cannot be edited, and cannot reference a payment that never
    happened.
 
+Overpayments are not kept by accident: `orbit refund` deposits the difference as a
+**claimable balance** whose only claimant is the payer, and `orbit claim` is the payer's
+side — both transaction hashes are recorded on the invoice.
+
 It also runs a dashboard (`orbit serve`, stdlib HTTP server, no build step) with a
 JSON API, a per-invoice QR code of the SEP-0007 `web+stellar:pay` URI, and a
 "Check the chain" button that runs reconciliation.
@@ -61,7 +65,7 @@ and reversal risk, and without negotiating a rate in a chat window at 11 pm.
 * Stellar **classic** operations only — change trust, payment, manage sell offer,
   path payment strict receive. No Soroban contract, so a judge can reproduce everything
   with one `pip install` and one command.
-* 79 offline tests (`pytest`) with a scripted Horizon fake, covering quote selection and
+* 84 offline tests (`pytest`) with a scripted Horizon fake, covering quote selection and
   drift, reconciliation (wrong asset, partial payment, failed transaction, already-claimed
   hash, overpayment), receipt tampering, ledger/memo/destination/amount verification
   failures, the CLI lifecycle and the HTTP API.
@@ -95,14 +99,14 @@ receipt. `orbit verify <receipt>` prints six checks and `VERIFIED`.
 * Testnet in the demo; no audit, no real money moved.
 * Single-operator local store (`invoices.json`, atomic writes) — not a multi-tenant
   service.
-* No refund/dispute flow yet: partial payments stay pending (deliberately — no false
-  "paid"), and claimable-balance refunds with expiry are the next step.
+* Partial payments stay pending (deliberately — no false "paid"); refunds cover
+  overpayments only, and there is no expiry on a refund balance yet.
 * Local-currency (KRW) pricing is out of scope; it would need an oracle this project
   refuses to fake.
 
 ## Next
 
-Claimable-balance refunds with expiry → multisig merchant accounts for studios →
+Expiry on refund balances → partial payments and partial refunds → multisig merchant accounts for studios →
 a hosted static payment page for the QR → Soroban escrow for retainers, reusing the same
 muxed-address reconciliation.
 

@@ -14,33 +14,36 @@ Built for **Stellar Hacks: Full Orbit** (2026), on Stellar testnet.
 
 <!-- EVIDENCE:START -->
 
-Network **testnet** · run at `2026-12-13T03:58:09Z` · `orbit demo --amount 250`
+Network **testnet** · run at `2026-12-13T04:06:04Z` · `orbit demo --amount 250`
 
 | Role | Account |
 | --- | --- |
-| issuer | [`GBSL5CDZHMGE4GOMV3CQMWLDL56JSWWZQ2K3HKUV7FHFJ25Y5TJFH52Q`](https://stellar.expert/explorer/testnet/account/GBSL5CDZHMGE4GOMV3CQMWLDL56JSWWZQ2K3HKUV7FHFJ25Y5TJFH52Q) |
-| merchant | [`GCPGSZJJUEW2XWMQFRCBJA4WHDERCW2KYOCDLSTSZM5BJPGVRODHPUMW`](https://stellar.expert/explorer/testnet/account/GCPGSZJJUEW2XWMQFRCBJA4WHDERCW2KYOCDLSTSZM5BJPGVRODHPUMW) |
-| client | [`GCDIN45LBQHOGXATH7J4HGBWTC73Q6VRFZYBH7YQJVAX3BZ6ZPRZQH64`](https://stellar.expert/explorer/testnet/account/GCDIN45LBQHOGXATH7J4HGBWTC73Q6VRFZYBH7YQJVAX3BZ6ZPRZQH64) |
+| issuer | [`GB5VKZHBAEMVKW22YAW2R7DMGGNJOI3ZZLZOASOKFCOSHH435UU6GABM`](https://stellar.expert/explorer/testnet/account/GB5VKZHBAEMVKW22YAW2R7DMGGNJOI3ZZLZOASOKFCOSHH435UU6GABM) |
+| merchant | [`GBG3ZCFPTP3IWTUTXKEMJG2ZALITX43TTUXY44FI2RLITYHKBPSDDV4G`](https://stellar.expert/explorer/testnet/account/GBG3ZCFPTP3IWTUTXKEMJG2ZALITX43TTUXY44FI2RLITYHKBPSDDV4G) |
+| client | [`GD5SUSSL56UOU4DPCL7LTSFGUYFIFB66QADOGUIMJTKY22WX2EWSGAT7`](https://stellar.expert/explorer/testnet/account/GD5SUSSL56UOU4DPCL7LTSFGUYFIFB66QADOGUIMJTKY22WX2EWSGAT7) |
 
 | Step | Transaction |
 | --- | --- |
-| merchant trustline | [`cf9b49bb503058b2…`](https://stellar.expert/explorer/testnet/tx/cf9b49bb503058b2e20b39f8be6330bac3f534c899bcdb83aeb388e6741d285e) |
-| dex offer | [`6e105c7e9273d8c3…`](https://stellar.expert/explorer/testnet/tx/6e105c7e9273d8c3d9b9fd992fab796e668cabc62fb45c837d7f9b8fcb079c17) |
-| path payment submitted | [`da936be3fd893b65…`](https://stellar.expert/explorer/testnet/tx/da936be3fd893b65f4dc366bdf4910e65bda8557e19d6885f09a0dbbc12e442d) |
-| client trustline | [`ffa466d1cf49d03d…`](https://stellar.expert/explorer/testnet/tx/ffa466d1cf49d03dc7d8607a615d504224ff3d775b3143da5c504053e6f3e81f) |
-| client funded with the invoice asset | [`d71927423eb5445d…`](https://stellar.expert/explorer/testnet/tx/d71927423eb5445db02bd82f7883d5512f75f46f743f2f2cfb19fd3142f84c7e) |
-| direct payment submitted | [`68849d3c55116a44…`](https://stellar.expert/explorer/testnet/tx/68849d3c55116a448a5d428fc75bbf534ff92b8b845eebd7a4ad54ca7d5e3633) |
-| reconciled INV-2026-0001 | [`da936be3fd893b65…`](https://stellar.expert/explorer/testnet/tx/da936be3fd893b65f4dc366bdf4910e65bda8557e19d6885f09a0dbbc12e442d) |
-| reconciled INV-2026-0002 | [`68849d3c55116a44…`](https://stellar.expert/explorer/testnet/tx/68849d3c55116a448a5d428fc75bbf534ff92b8b845eebd7a4ad54ca7d5e3633) |
+| dex offer | [`fd00137701813069…`](https://stellar.expert/explorer/testnet/tx/fd0013770181306966271bc9015e10060725bd08324c94512be9fcfcf6f7c4f9) |
+| path payment submitted | [`e237a9d519ac1290…`](https://stellar.expert/explorer/testnet/tx/e237a9d519ac129010af9aa42477e8557602d5c8907997edb9079634f9f02eae) |
+| client funded with the invoice asset | [`8842ad9b67614288…`](https://stellar.expert/explorer/testnet/tx/8842ad9b67614288834537740690715843f96c042338701b95b074489f6c9243) |
+| direct payment submitted | [`3e275c03910ef250…`](https://stellar.expert/explorer/testnet/tx/3e275c03910ef25068476ad9080c4122181859d6c887d316c2368b3c3c505725) |
+| overpayment submitted (45 for a 30 invoice) | [`31da14b3ea9a974a…`](https://stellar.expert/explorer/testnet/tx/31da14b3ea9a974ac109d22f4302410e9ef13e8bfc12888d38f65fb8ff90862c) |
+| reconciled INV-2026-0006 | [`31da14b3ea9a974a…`](https://stellar.expert/explorer/testnet/tx/31da14b3ea9a974ac109d22f4302410e9ef13e8bfc12888d38f65fb8ff90862c) |
+| reconciled INV-2026-0004 | [`e237a9d519ac1290…`](https://stellar.expert/explorer/testnet/tx/e237a9d519ac129010af9aa42477e8557602d5c8907997edb9079634f9f02eae) |
+| reconciled INV-2026-0005 | [`3e275c03910ef250…`](https://stellar.expert/explorer/testnet/tx/3e275c03910ef25068476ad9080c4122181859d6c887d316c2368b3c3c505725) |
+| overpayment refunded as a claimable balance INV-2026-0006 | [`42436b4ddf25b5a6…`](https://stellar.expert/explorer/testnet/tx/42436b4ddf25b5a6e252fe974094511c5ea19f548ada8d5bffc0f8b29a6bb3fb) |
+| refund claimed by the payer INV-2026-0006 | [`83f0d5a2549e5f4c…`](https://stellar.expert/explorer/testnet/tx/83f0d5a2549e5f4cb8a972056797e2413195dbfd75f0137dc1ac471e18938681) |
 
 ### Settlements
 
 | Invoice | Amount | Status | Transaction |
 | --- | --- | --- | --- |
-| INV-2026-0001 | 250.0000000 TUSDC | paid | [`da936be3fd893b65…`](https://stellar.expert/explorer/testnet/tx/da936be3fd893b65f4dc366bdf4910e65bda8557e19d6885f09a0dbbc12e442d) |
-| INV-2026-0002 | 40.0000000 TUSDC | paid | [`68849d3c55116a44…`](https://stellar.expert/explorer/testnet/tx/68849d3c55116a448a5d428fc75bbf534ff92b8b845eebd7a4ad54ca7d5e3633) |
+| INV-2026-0006 | 45.0000000 TUSDC | overpaid | [`31da14b3ea9a974a…`](https://stellar.expert/explorer/testnet/tx/31da14b3ea9a974ac109d22f4302410e9ef13e8bfc12888d38f65fb8ff90862c) |
+| INV-2026-0004 | 250.0000000 TUSDC | paid | [`e237a9d519ac1290…`](https://stellar.expert/explorer/testnet/tx/e237a9d519ac129010af9aa42477e8557602d5c8907997edb9079634f9f02eae) |
+| INV-2026-0005 | 40.0000000 TUSDC | paid | [`3e275c03910ef250…`](https://stellar.expert/explorer/testnet/tx/3e275c03910ef25068476ad9080c4122181859d6c887d316c2368b3c3c505725) |
 
-Receipt `.orbit/receipts/INV-2026-0001.receipt.json` — checksum `70c1a87e28df4111829a1474…`, `orbit verify` → VERIFIED (checksum ✓, transaction ✓, ledger ✓, memo ✓, destination ✓, amount ✓).
+Receipt `.orbit/receipts/INV-2026-0004.receipt.json` — checksum `ad0e7950e7f66e9c778bd41c…`, `orbit verify` → VERIFIED (checksum ✓, transaction ✓, ledger ✓, memo ✓, destination ✓, amount ✓).
 
 <!-- EVIDENCE:END -->
 
@@ -73,7 +76,7 @@ Orbit Invoice fixes both ends:
 
 ## What actually runs
 
-Everything below is exercised by the test suite (79 tests) and by the
+Everything below is exercised by the test suite (84 tests) and by the
 `orbit demo` run whose transactions are listed at the top of this README.
 
 | Capability | Status |
@@ -85,6 +88,7 @@ Everything below is exercised by the test suite (79 tests) and by the
 | Direct payment when the payer already holds the invoice asset | working |
 | Reconciliation from Horizon, including partial / wrong-asset / failed-tx rejection | working |
 | Overpayment detection (`paid` vs `overpaid`) | working |
+| Refunds: overpayment deposited as a claimable balance for the payer, then claimed | working |
 | Signed receipt + `orbit verify` against Horizon | working |
 | Web dashboard (stdlib HTTP server, no build step) | working |
 | Mainnet | configurable (`--network mainnet`); the demo only ever runs on testnet |
@@ -98,7 +102,8 @@ signed by a local keypair and submitted to `https://horizon-testnet.stellar.org`
   running `orbit`; there is no hosted service in this repository.
 - **No FX feed.** The app does not import a price API; paths come from Stellar's DEX.
   If the asset has no market, the tool says so instead of inventing a number.
-- **No claimable balances / refunds yet** (see *Next*).
+- **No partial-payment flow.** A payment below the invoice amount keeps the invoice open;
+  refunds cover overpayments only.
 - **Soroban contracts are not used.** Everything here is classic Stellar operations —
   which is exactly why a judge can reproduce it with one command.
 
@@ -193,6 +198,14 @@ Configuration is environment-first:
 | `ORBIT_MERCHANT` | merchant secret seed, if you do not want it on disk |
 | `ORBIT_HORIZON` | override the Horizon URL |
 
+## Refunds
+
+An overpayment is money the merchant did not earn. `orbit refund INV-…` deposits the
+difference as a **claimable balance** whose only claimant is the payer: the funds leave the
+merchant's balance at once, but only that client can claim them, with no trustline changes
+and no "please send it back" message. `orbit claim INV-…` is the payer side; both hashes are
+recorded on the invoice, so a receipt can show the payment and the refund.
+
 ## The dashboard
 
 `orbit serve` starts a stdlib-only HTTP server with a JSON API:
@@ -209,7 +222,7 @@ Configuration is environment-first:
 ## Tests
 
 ```bash
-python3 -m pytest -q     # 79 passed
+python3 -m pytest -q     # 84 passed
 ```
 
 The suite is offline by design: Horizon is replaced with a scripted fake that mirrors the
@@ -228,15 +241,16 @@ lifecycle, and the HTTP API.
   `0600`, or `ORBIT_MERCHANT`) is appropriate for a single-operator tool, not a service.
 - **Single-operator store.** `invoices.json` is a local file with atomic writes; it is
   not safe for several writers behind a network filesystem.
-- **No refunds or disputes.** A wrong-amount payment below the invoice stays "pending"
-  forever until someone acts; there is no claimable-balance flow yet.
+- **Partial payments stay pending.** There is no "accept a part payment" action; an
+  invoice only settles at or above its amount. Overpayments, by contrast, are refunded on
+  chain (see *Refunds* below).
 - **USD/KRW conversion is out of scope.** The invoice is denominated in a Stellar asset;
   local-currency pricing needs an oracle the project deliberately does not fake.
 
 ## Next
 
-1. **Claimable-balance refunds** for partial/over payments, with an expiry so a stuck
-   invoice resolves itself.
+1. **Partial refunds and part payments**, with an expiry predicate so a stuck balance
+   resolves itself.
 2. **Multisig merchant accounts** (`med_threshold`) so a studio's accountant co-signs
    receipts above a threshold.
 3. **A `web+stellar:` deep-link page** hosted as a static site, so the QR opens a wallet
@@ -261,7 +275,7 @@ orbit/
   web.py         stdlib dashboard + JSON API
   cli.py         orbit <command>
   static/        dashboard HTML/CSS/JS
-tests/           79 offline tests + Horizon fake
+tests/           84 offline tests + Horizon fake
 scripts/         update_evidence.py (regenerates the table above)
 docs/            architecture.md, demo-script.md, submission.md
 AGENTS.md        how to run this repo without reading the CLI help
