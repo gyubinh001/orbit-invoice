@@ -8,12 +8,12 @@ DoraHacks: https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail
 ## 0. 선행 조건 — GitHub 저장소 접근
 
 `https://github.com/gyubinh001/orbit-invoice` 는 **public으로 생성돼 있으나 비어 있습니다.**
-Pickle의 GitHub App 설치가 이 저장소를 포함하지 않아 `git push`가 403입니다.
+Pickle이 쓰는 fine-grained 토큰(`tavern-tab-push`, 만료 2027-01-10)의 저장소 목록에 이 저장소가 없어 `git push`가 403입니다.
 
 해결(택1):
 - GitHub → Settings → Applications → **Pickle → Configure** → Repository access에서 `orbit-invoice` 추가
 - 또는 사용자가 이 한 건에 대해 브라우저 설정 변경을 승인 → 에이전트가 추가
-- 또는 사용자가 `downloads/orbit-invoice.zip`(102KB, 최신 커밋 `8b90555`)을 직접 업로드
+- 또는 사용자가 `downloads/orbit-invoice.zip`(107KB, 저장소 HEAD 기준)을 직접 업로드
 
 ## 1. 제출 실행 (권한 열린 뒤, 01:00 KST 이후)
 
