@@ -1,5 +1,7 @@
 # Orbit Invoice
 
+<img src="docs/logo.png" width="96" alt="Orbit Invoice logo" align="right" />
+
 **Invoice in the asset you think in. Get paid in the asset your client holds. Settle on Stellar.**
 
 Orbit Invoice is an invoicing tool for freelancers and small studios that work with
