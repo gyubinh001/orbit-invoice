@@ -11,9 +11,9 @@ DoraHacks: https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail
 Pickle이 쓰는 fine-grained 토큰(`tavern-tab-push`, 만료 2027-01-10)의 저장소 목록에 이 저장소가 없어 `git push`가 403입니다.
 
 해결(택1):
-- GitHub → Settings → Applications → **Pickle → Configure** → Repository access에서 `orbit-invoice` 추가
-- 또는 사용자가 이 한 건에 대해 브라우저 설정 변경을 승인 → 에이전트가 추가
-- 또는 사용자가 `downloads/orbit-invoice.zip`(107KB, 저장소 HEAD 기준)을 직접 업로드
+- GitHub → Settings → Developer settings → **Fine-grained tokens** → `tavern-tab-push` → Repository access에 `orbit-invoice` 추가 (sudo 모드 이메일 코드 1회)
+- 또는 Pickle 앱의 GitHub 연결 화면에서 이 저장소 접근 추가
+- 또는 규빈님이 `downloads/orbit-invoice.zip`(107KB, 저장소 HEAD 기준)을 직접 업로드
 
 ## 1. 제출 실행 (권한 열린 뒤, 01:00 KST 이후)
 
