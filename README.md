@@ -49,6 +49,15 @@ Receipt `.orbit/receipts/INV-2026-0004.receipt.json` — checksum `ad0e7950e7f66
 
 ---
 
+## How it maps to the judging criteria
+
+| Criterion | Where it is answered |
+| --- | --- |
+| **Working product (30)** | `orbit demo` runs the whole flow against testnet in ~25 s and exits non-zero on any failure; every hash in the evidence table opens on Stellar Expert; `orbit verify` re-reads the chain. |
+| **Innovation (25)** | Per-invoice **muxed addresses** instead of memos for reconciliation, **strict-receive quotes from the DEX** instead of an FX feed, and **self-verifying receipts**; overpayments are returned as claimable balances rather than kept. |
+| **Market fit (25)** | Freelancers and small studios invoicing clients abroad: no wire fee, no card processor, no rate negotiated in a chat. One account, any number of invoices, a payment link a client can open. |
+| **Code quality (20)** | 84 offline tests, typed modules with a single responsibility each, an explicit failure-mode table in `docs/architecture.md`, and a CI workflow on Python 3.11/3.12. |
+
 ## The problem it solves
 
 A Korean design studio invoices a US client for $250. Today that means one of:

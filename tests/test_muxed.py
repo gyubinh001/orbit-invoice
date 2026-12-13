@@ -4,7 +4,6 @@ import pytest
 from stellar_sdk import Keypair
 
 from orbit.muxed import MuxedAddressError, muxed_id_of, new_muxed_id, to_account_id, to_muxed
-from tests.conftest import account
 
 
 def test_round_trip():

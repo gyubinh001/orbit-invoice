@@ -20,7 +20,6 @@ import time
 from decimal import Decimal
 
 from . import keys, payments, receipts, refunds
-from .assets import parse_asset
 from .config import Settings, load_settings
 from .demo import run_demo
 from .invoices import InvoiceError, InvoiceStore, create_invoice, payment_uri

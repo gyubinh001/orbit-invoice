@@ -125,8 +125,6 @@ def send_payment(
 ) -> Submitted:
     """A plain payment (the invoice asset is what the payer holds)."""
 
-    from stellar_sdk import Memo  # local import keeps the module import cheap
-
     builder = builder_for(server, settings, source).append_payment_op(
         destination=destination,
         asset=parse_asset(asset),

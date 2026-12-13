@@ -22,7 +22,7 @@ from pathlib import Path
 from stellar_sdk import Keypair, Server
 
 from . import keys, payments, receipts, refunds
-from .assets import parse_asset, quantize_amount
+from .assets import parse_asset
 from .config import Settings
 from .invoices import InvoiceStore, create_invoice, payment_uri
 from .quotes import wait_for_quote

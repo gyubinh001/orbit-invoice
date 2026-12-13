@@ -73,7 +73,7 @@ def _balance_id_of(server: Server, tx_hash: str, asset: str, amount: str, claima
         return balance_id
     raise RefundError(
         f"created the balance in {tx_hash} but Horizon does not list it yet; "
-        "retry in a few seconds with `orbit refund --find`"
+        "retry in a few seconds — the invoice is still owed the refund"
     )
 
 
