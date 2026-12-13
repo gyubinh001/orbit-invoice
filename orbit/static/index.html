@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orbit Invoice — Stellar</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>Orbit Invoice</h1>
+        <p class="sub">Invoice in one asset. Get paid in another. Settle on Stellar.</p>
+      </div>
+    </div>
+    <div class="net" id="net">connecting…</div>
+  </header>
+
+  <main>
+    <section class="stats" id="stats" aria-live="polite"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Invoices</h2>
+        <button id="reconcile" class="primary">Check the chain</button>
+      </div>
+      <table class="invoices">
+        <thead>
+          <tr><th>#</th><th>Client</th><th>Amount</th><th>Status</th><th>Payment address</th><th></th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="empty" id="empty" hidden>No invoices yet. Run <code>orbit invoice create --amount 250 --asset TUSDC:&lt;issuer&gt;</code>.</p>
+    </section>
+  </main>
+
+  <dialog id="detail">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <div id="detail-body"></div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
