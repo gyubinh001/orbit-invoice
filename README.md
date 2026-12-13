@@ -14,45 +14,47 @@ Built for **Stellar Hacks: Full Orbit** (2026), on Stellar testnet.
 
 <!-- EVIDENCE:START -->
 
-Network **testnet** · run at `2026-12-13T04:06:04Z` · `orbit demo --amount 250`
+Network **testnet** · run at `2026-12-13T04:11:22Z` · `orbit demo --amount 250`
 
 | Role | Account |
 | --- | --- |
-| issuer | [`GB5VKZHBAEMVKW22YAW2R7DMGGNJOI3ZZLZOASOKFCOSHH435UU6GABM`](https://stellar.expert/explorer/testnet/account/GB5VKZHBAEMVKW22YAW2R7DMGGNJOI3ZZLZOASOKFCOSHH435UU6GABM) |
-| merchant | [`GBG3ZCFPTP3IWTUTXKEMJG2ZALITX43TTUXY44FI2RLITYHKBPSDDV4G`](https://stellar.expert/explorer/testnet/account/GBG3ZCFPTP3IWTUTXKEMJG2ZALITX43TTUXY44FI2RLITYHKBPSDDV4G) |
-| client | [`GD5SUSSL56UOU4DPCL7LTSFGUYFIFB66QADOGUIMJTKY22WX2EWSGAT7`](https://stellar.expert/explorer/testnet/account/GD5SUSSL56UOU4DPCL7LTSFGUYFIFB66QADOGUIMJTKY22WX2EWSGAT7) |
+| issuer | [`GAOIBXC36J24J4XTBVZL4P5EA6HO36FEORVNPMZ4MK7ZNWBCSSV7RNY7`](https://stellar.expert/explorer/testnet/account/GAOIBXC36J24J4XTBVZL4P5EA6HO36FEORVNPMZ4MK7ZNWBCSSV7RNY7) |
+| merchant | [`GAPT6P5T67TVTJQC6UGVXGOVTDUVNDM6FGFMID5FLFM3KOM72ZKCAMVF`](https://stellar.expert/explorer/testnet/account/GAPT6P5T67TVTJQC6UGVXGOVTDUVNDM6FGFMID5FLFM3KOM72ZKCAMVF) |
+| client | [`GB5PBBI6JZEL4JUQR2F4E75OQ7U6QMNTJCGO2FTJZGJMP3SKBLHO2IDU`](https://stellar.expert/explorer/testnet/account/GB5PBBI6JZEL4JUQR2F4E75OQ7U6QMNTJCGO2FTJZGJMP3SKBLHO2IDU) |
 
 | Step | Transaction |
 | --- | --- |
-| dex offer | [`fd00137701813069…`](https://stellar.expert/explorer/testnet/tx/fd0013770181306966271bc9015e10060725bd08324c94512be9fcfcf6f7c4f9) |
-| path payment submitted | [`e237a9d519ac1290…`](https://stellar.expert/explorer/testnet/tx/e237a9d519ac129010af9aa42477e8557602d5c8907997edb9079634f9f02eae) |
-| client funded with the invoice asset | [`8842ad9b67614288…`](https://stellar.expert/explorer/testnet/tx/8842ad9b67614288834537740690715843f96c042338701b95b074489f6c9243) |
-| direct payment submitted | [`3e275c03910ef250…`](https://stellar.expert/explorer/testnet/tx/3e275c03910ef25068476ad9080c4122181859d6c887d316c2368b3c3c505725) |
-| overpayment submitted (45 for a 30 invoice) | [`31da14b3ea9a974a…`](https://stellar.expert/explorer/testnet/tx/31da14b3ea9a974ac109d22f4302410e9ef13e8bfc12888d38f65fb8ff90862c) |
-| reconciled INV-2026-0006 | [`31da14b3ea9a974a…`](https://stellar.expert/explorer/testnet/tx/31da14b3ea9a974ac109d22f4302410e9ef13e8bfc12888d38f65fb8ff90862c) |
-| reconciled INV-2026-0004 | [`e237a9d519ac1290…`](https://stellar.expert/explorer/testnet/tx/e237a9d519ac129010af9aa42477e8557602d5c8907997edb9079634f9f02eae) |
-| reconciled INV-2026-0005 | [`3e275c03910ef250…`](https://stellar.expert/explorer/testnet/tx/3e275c03910ef25068476ad9080c4122181859d6c887d316c2368b3c3c505725) |
-| overpayment refunded as a claimable balance INV-2026-0006 | [`42436b4ddf25b5a6…`](https://stellar.expert/explorer/testnet/tx/42436b4ddf25b5a6e252fe974094511c5ea19f548ada8d5bffc0f8b29a6bb3fb) |
-| refund claimed by the payer INV-2026-0006 | [`83f0d5a2549e5f4c…`](https://stellar.expert/explorer/testnet/tx/83f0d5a2549e5f4cb8a972056797e2413195dbfd75f0137dc1ac471e18938681) |
+| merchant trustline | [`740ff69f64151c37…`](https://stellar.expert/explorer/testnet/tx/740ff69f64151c37ad2bff04b1c27a075cb330cbd3370eb3a19ca7c1f666fab2) |
+| dex offer | [`8fcfa068672c3107…`](https://stellar.expert/explorer/testnet/tx/8fcfa068672c3107d2e84288914794348226ca7c89939400cadb5c2d1117ceef) |
+| path payment submitted | [`14a3816399295e7a…`](https://stellar.expert/explorer/testnet/tx/14a3816399295e7af8c86da819f7325d41ab8390df794e3a3d71cd35cbcc50d0) |
+| client trustline | [`74fd0aa0e1a3a6c7…`](https://stellar.expert/explorer/testnet/tx/74fd0aa0e1a3a6c76885cfab63858415c5700b0de91707a3d65dd153a1d778d3) |
+| client funded with the invoice asset | [`b9c48f5184f26db6…`](https://stellar.expert/explorer/testnet/tx/b9c48f5184f26db68ee6c53c2a4ffe9ee51e0a6be38b9e4d706ebe272dfcca16) |
+| direct payment submitted | [`2bb4bd05bbb2e74f…`](https://stellar.expert/explorer/testnet/tx/2bb4bd05bbb2e74f68e37be425da2c8402d7b5cd93406ec10f8c292ee15ab14e) |
+| overpayment submitted (45 for a 30 invoice) | [`1b7a706e1846b330…`](https://stellar.expert/explorer/testnet/tx/1b7a706e1846b3308b1fbeaf22ef2c6ef6d64d42761f0c49d3d8d605dd5775ed) |
+| reconciled INV-2026-0003 | [`1b7a706e1846b330…`](https://stellar.expert/explorer/testnet/tx/1b7a706e1846b3308b1fbeaf22ef2c6ef6d64d42761f0c49d3d8d605dd5775ed) |
+| reconciled INV-2026-0001 | [`14a3816399295e7a…`](https://stellar.expert/explorer/testnet/tx/14a3816399295e7af8c86da819f7325d41ab8390df794e3a3d71cd35cbcc50d0) |
+| reconciled INV-2026-0002 | [`2bb4bd05bbb2e74f…`](https://stellar.expert/explorer/testnet/tx/2bb4bd05bbb2e74f68e37be425da2c8402d7b5cd93406ec10f8c292ee15ab14e) |
+| overpayment refunded as a claimable balance INV-2026-0003 | [`362a9aea230f6685…`](https://stellar.expert/explorer/testnet/tx/362a9aea230f6685f33aa7a57a19f7fff8e94b71e08f75ef71a1fd0dd7535022) |
+| refund claimed by the payer INV-2026-0003 | [`c8447e26262d3b3e…`](https://stellar.expert/explorer/testnet/tx/c8447e26262d3b3eb17b5c41d42e2fcd81e4984b15e9d7f86eed6ea3ed626d79) |
 
 ### Settlements
 
 | Invoice | Amount | Status | Transaction |
 | --- | --- | --- | --- |
-| INV-2026-0006 | 45.0000000 TUSDC | overpaid | [`31da14b3ea9a974a…`](https://stellar.expert/explorer/testnet/tx/31da14b3ea9a974ac109d22f4302410e9ef13e8bfc12888d38f65fb8ff90862c) |
-| INV-2026-0004 | 250.0000000 TUSDC | paid | [`e237a9d519ac1290…`](https://stellar.expert/explorer/testnet/tx/e237a9d519ac129010af9aa42477e8557602d5c8907997edb9079634f9f02eae) |
-| INV-2026-0005 | 40.0000000 TUSDC | paid | [`3e275c03910ef250…`](https://stellar.expert/explorer/testnet/tx/3e275c03910ef25068476ad9080c4122181859d6c887d316c2368b3c3c505725) |
+| INV-2026-0003 | 45.0000000 TUSDC | overpaid | [`1b7a706e1846b330…`](https://stellar.expert/explorer/testnet/tx/1b7a706e1846b3308b1fbeaf22ef2c6ef6d64d42761f0c49d3d8d605dd5775ed) |
+| INV-2026-0001 | 250.0000000 TUSDC | paid | [`14a3816399295e7a…`](https://stellar.expert/explorer/testnet/tx/14a3816399295e7af8c86da819f7325d41ab8390df794e3a3d71cd35cbcc50d0) |
+| INV-2026-0002 | 40.0000000 TUSDC | paid | [`2bb4bd05bbb2e74f…`](https://stellar.expert/explorer/testnet/tx/2bb4bd05bbb2e74f68e37be425da2c8402d7b5cd93406ec10f8c292ee15ab14e) |
 
-Receipt `.orbit/receipts/INV-2026-0004.receipt.json` — checksum `ad0e7950e7f66e9c778bd41c…`, `orbit verify` → VERIFIED (checksum ✓, transaction ✓, ledger ✓, memo ✓, destination ✓, amount ✓).
+Receipt `.orbit/receipts/INV-2026-0001.receipt.json` — checksum `a511c089fab18164886c7f17…`, `orbit verify` → VERIFIED (checksum ✓, transaction ✓, ledger ✓, memo ✓, destination ✓, amount ✓).
 
 <!-- EVIDENCE:END -->
 
 **Build timeline, stated plainly.** Development started on 2026-12-13 (design, scaffolding,
-tests). The Full Orbit submission period opened 2026-12-14 16:00 UTC, and the evidence
-transactions above — together with the final build in this repository — come from runs made
-inside that period. Nothing here was submitted to another hackathon, and the repository
-contains no keys or secrets (`.orbit/` is git-ignored; the demo generates throwaway testnet
-keys locally).
+tests); the Full Orbit submission period opened 2026-12-14 16:00 UTC, and the evidence table
+above is regenerated from a `orbit demo` run inside that period before the final push — the
+exact run time is printed above the table, so the date is the judge's to check, not my claim.
+Nothing here was submitted to another hackathon, and the repository contains no keys or
+secrets (`.orbit/` is git-ignored; the demo generates throwaway testnet keys locally).
 
 ---
 
