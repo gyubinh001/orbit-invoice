@@ -14,38 +14,38 @@ Built for **Stellar Hacks: Full Orbit** (2026), on Stellar testnet.
 
 <!-- EVIDENCE:START -->
 
-Network **testnet** · run at `2026-12-13T04:11:22Z` · `orbit demo --amount 250`
+Network **testnet** · run at `2026-12-14T22:40:54Z` · `orbit demo --amount 250`
 
 | Role | Account |
 | --- | --- |
-| issuer | [`GAOIBXC36J24J4XTBVZL4P5EA6HO36FEORVNPMZ4MK7ZNWBCSSV7RNY7`](https://stellar.expert/explorer/testnet/account/GAOIBXC36J24J4XTBVZL4P5EA6HO36FEORVNPMZ4MK7ZNWBCSSV7RNY7) |
-| merchant | [`GAPT6P5T67TVTJQC6UGVXGOVTDUVNDM6FGFMID5FLFM3KOM72ZKCAMVF`](https://stellar.expert/explorer/testnet/account/GAPT6P5T67TVTJQC6UGVXGOVTDUVNDM6FGFMID5FLFM3KOM72ZKCAMVF) |
-| client | [`GB5PBBI6JZEL4JUQR2F4E75OQ7U6QMNTJCGO2FTJZGJMP3SKBLHO2IDU`](https://stellar.expert/explorer/testnet/account/GB5PBBI6JZEL4JUQR2F4E75OQ7U6QMNTJCGO2FTJZGJMP3SKBLHO2IDU) |
+| issuer | [`GCRJBYNYPW2SKA7OL7TPRLHACYFQEPQVCZB2JRAPDBVSOOOUCOZE4YS4`](https://stellar.expert/explorer/testnet/account/GCRJBYNYPW2SKA7OL7TPRLHACYFQEPQVCZB2JRAPDBVSOOOUCOZE4YS4) |
+| merchant | [`GBM5KF7DTO7CR34C53TDMZH5DLUIFQLUGR7PFNJPFZ4J7GVSVGLDSWSS`](https://stellar.expert/explorer/testnet/account/GBM5KF7DTO7CR34C53TDMZH5DLUIFQLUGR7PFNJPFZ4J7GVSVGLDSWSS) |
+| client | [`GBL4P4A4ACCNLV5AR3QBBS3C2YQY7NHT7WOKBYJC2O6MLLRXYIEHFJ27`](https://stellar.expert/explorer/testnet/account/GBL4P4A4ACCNLV5AR3QBBS3C2YQY7NHT7WOKBYJC2O6MLLRXYIEHFJ27) |
 
 | Step | Transaction |
 | --- | --- |
-| merchant trustline | [`740ff69f64151c37…`](https://stellar.expert/explorer/testnet/tx/740ff69f64151c37ad2bff04b1c27a075cb330cbd3370eb3a19ca7c1f666fab2) |
-| dex offer | [`8fcfa068672c3107…`](https://stellar.expert/explorer/testnet/tx/8fcfa068672c3107d2e84288914794348226ca7c89939400cadb5c2d1117ceef) |
-| path payment submitted | [`14a3816399295e7a…`](https://stellar.expert/explorer/testnet/tx/14a3816399295e7af8c86da819f7325d41ab8390df794e3a3d71cd35cbcc50d0) |
-| client trustline | [`74fd0aa0e1a3a6c7…`](https://stellar.expert/explorer/testnet/tx/74fd0aa0e1a3a6c76885cfab63858415c5700b0de91707a3d65dd153a1d778d3) |
-| client funded with the invoice asset | [`b9c48f5184f26db6…`](https://stellar.expert/explorer/testnet/tx/b9c48f5184f26db68ee6c53c2a4ffe9ee51e0a6be38b9e4d706ebe272dfcca16) |
-| direct payment submitted | [`2bb4bd05bbb2e74f…`](https://stellar.expert/explorer/testnet/tx/2bb4bd05bbb2e74f68e37be425da2c8402d7b5cd93406ec10f8c292ee15ab14e) |
-| overpayment submitted (45 for a 30 invoice) | [`1b7a706e1846b330…`](https://stellar.expert/explorer/testnet/tx/1b7a706e1846b3308b1fbeaf22ef2c6ef6d64d42761f0c49d3d8d605dd5775ed) |
-| reconciled INV-2026-0003 | [`1b7a706e1846b330…`](https://stellar.expert/explorer/testnet/tx/1b7a706e1846b3308b1fbeaf22ef2c6ef6d64d42761f0c49d3d8d605dd5775ed) |
-| reconciled INV-2026-0001 | [`14a3816399295e7a…`](https://stellar.expert/explorer/testnet/tx/14a3816399295e7af8c86da819f7325d41ab8390df794e3a3d71cd35cbcc50d0) |
-| reconciled INV-2026-0002 | [`2bb4bd05bbb2e74f…`](https://stellar.expert/explorer/testnet/tx/2bb4bd05bbb2e74f68e37be425da2c8402d7b5cd93406ec10f8c292ee15ab14e) |
-| overpayment refunded as a claimable balance INV-2026-0003 | [`362a9aea230f6685…`](https://stellar.expert/explorer/testnet/tx/362a9aea230f6685f33aa7a57a19f7fff8e94b71e08f75ef71a1fd0dd7535022) |
-| refund claimed by the payer INV-2026-0003 | [`c8447e26262d3b3e…`](https://stellar.expert/explorer/testnet/tx/c8447e26262d3b3eb17b5c41d42e2fcd81e4984b15e9d7f86eed6ea3ed626d79) |
+| merchant trustline | [`19fdda8221597ef4…`](https://stellar.expert/explorer/testnet/tx/19fdda8221597ef43e4f48fed82d7d0c46c310e20f784cf1b2fb11ce4dd9c2e3) |
+| dex offer | [`68edf8b6de15d32a…`](https://stellar.expert/explorer/testnet/tx/68edf8b6de15d32a7b1f9023a627939e717e4787eb6d4e61a63a0eaca1529998) |
+| path payment submitted | [`d8b00b121c4d86bf…`](https://stellar.expert/explorer/testnet/tx/d8b00b121c4d86bf8f2ac7991ae006fc69a5dcc51d4a2961a5e612de0cc48a43) |
+| client trustline | [`fa36b027839d1b70…`](https://stellar.expert/explorer/testnet/tx/fa36b027839d1b70d61fae87b485214ffd2b5d12f873fb4859923d79ba7c6811) |
+| client funded with the invoice asset | [`c76f1ad9f24de487…`](https://stellar.expert/explorer/testnet/tx/c76f1ad9f24de4870c4a2f45277423a15351b55301493ffeb5a4281ee27084cc) |
+| direct payment submitted | [`9119a4c54d30fc96…`](https://stellar.expert/explorer/testnet/tx/9119a4c54d30fc9620c102262f8af6a9ce2f7d523f3922527ac6d39f5299ef38) |
+| overpayment submitted (45 for a 30 invoice) | [`e2fe1b995b15c3d6…`](https://stellar.expert/explorer/testnet/tx/e2fe1b995b15c3d6baaaa2367460cba9ac6a02f932844dd769313560107704c6) |
+| reconciled INV-2026-0003 | [`e2fe1b995b15c3d6…`](https://stellar.expert/explorer/testnet/tx/e2fe1b995b15c3d6baaaa2367460cba9ac6a02f932844dd769313560107704c6) |
+| reconciled INV-2026-0001 | [`d8b00b121c4d86bf…`](https://stellar.expert/explorer/testnet/tx/d8b00b121c4d86bf8f2ac7991ae006fc69a5dcc51d4a2961a5e612de0cc48a43) |
+| reconciled INV-2026-0002 | [`9119a4c54d30fc96…`](https://stellar.expert/explorer/testnet/tx/9119a4c54d30fc9620c102262f8af6a9ce2f7d523f3922527ac6d39f5299ef38) |
+| overpayment refunded as a claimable balance INV-2026-0003 | [`53541671fc86e513…`](https://stellar.expert/explorer/testnet/tx/53541671fc86e513a6ac1ab8bec604be185d05a9130e9d5c507c25f50f14c31a) |
+| refund claimed by the payer INV-2026-0003 | [`9e0acbb1189cd6c9…`](https://stellar.expert/explorer/testnet/tx/9e0acbb1189cd6c90ec1f2853838b8446cc13c090214d63b188438e3533b3e07) |
 
 ### Settlements
 
 | Invoice | Amount | Status | Transaction |
 | --- | --- | --- | --- |
-| INV-2026-0003 | 45.0000000 TUSDC | overpaid | [`1b7a706e1846b330…`](https://stellar.expert/explorer/testnet/tx/1b7a706e1846b3308b1fbeaf22ef2c6ef6d64d42761f0c49d3d8d605dd5775ed) |
-| INV-2026-0001 | 250.0000000 TUSDC | paid | [`14a3816399295e7a…`](https://stellar.expert/explorer/testnet/tx/14a3816399295e7af8c86da819f7325d41ab8390df794e3a3d71cd35cbcc50d0) |
-| INV-2026-0002 | 40.0000000 TUSDC | paid | [`2bb4bd05bbb2e74f…`](https://stellar.expert/explorer/testnet/tx/2bb4bd05bbb2e74f68e37be425da2c8402d7b5cd93406ec10f8c292ee15ab14e) |
+| INV-2026-0003 | 45.0000000 TUSDC | overpaid | [`e2fe1b995b15c3d6…`](https://stellar.expert/explorer/testnet/tx/e2fe1b995b15c3d6baaaa2367460cba9ac6a02f932844dd769313560107704c6) |
+| INV-2026-0001 | 250.0000000 TUSDC | paid | [`d8b00b121c4d86bf…`](https://stellar.expert/explorer/testnet/tx/d8b00b121c4d86bf8f2ac7991ae006fc69a5dcc51d4a2961a5e612de0cc48a43) |
+| INV-2026-0002 | 40.0000000 TUSDC | paid | [`9119a4c54d30fc96…`](https://stellar.expert/explorer/testnet/tx/9119a4c54d30fc9620c102262f8af6a9ce2f7d523f3922527ac6d39f5299ef38) |
 
-Receipt `.orbit/receipts/INV-2026-0001.receipt.json` — checksum `a511c089fab18164886c7f17…`, `orbit verify` → VERIFIED (checksum ✓, transaction ✓, ledger ✓, memo ✓, destination ✓, amount ✓).
+Receipt `.orbit/receipts/INV-2026-0001.receipt.json` — checksum `07ead3ed3227dab804d6db5a…`, `orbit verify` → VERIFIED (checksum ✓, transaction ✓, ledger ✓, memo ✓, destination ✓, amount ✓).
 
 <!-- EVIDENCE:END -->
 

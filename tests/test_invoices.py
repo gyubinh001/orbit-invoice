@@ -1,4 +1,4 @@
-from datetime import date, timedelta
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
 import pytest
@@ -85,15 +85,19 @@ def test_memo_always_fits_28_bytes():
 
 
 def test_overdue():
+    # is_overdue() compares against the UTC date, so the test has to use the same
+    # clock: with a local date the assertion flips for any timezone east of UTC
+    # between midnight and the UTC rollover.
+    today = datetime.now(timezone.utc).date()
     invoice = Invoice(
         number="INV-2026-9000",
         muxed_id=2,
         amount="1",
         asset=ASSET,
-        due_date=(date.today() - timedelta(days=1)).isoformat(),
+        due_date=(today - timedelta(days=1)).isoformat(),
     )
     assert invoice.is_overdue()
-    future = Invoice(number="INV-2026-9001", muxed_id=3, amount="1", asset=ASSET, due_date=(date.today() + timedelta(days=3)).isoformat())
+    future = Invoice(number="INV-2026-9001", muxed_id=3, amount="1", asset=ASSET, due_date=(today + timedelta(days=3)).isoformat())
     assert not future.is_overdue()
 
 
