@@ -41,12 +41,17 @@ cd projects/stellar-full-orbit/orbit-invoice
 | Demo video | 선택 사항 — 없으면 비워 둠 (`docs/demo-script.md` 참고) |
 | Team | Solo (Gyubin Hwang) |
 
-## 3. 제출 직후 확인
+## 3. 제출 직후 확인 (2026-12-15 07:55 KST 완료)
 
-- [ ] BUIDL 페이지 URL 저장(예: `https://dorahacks.io/buidl/...`)
-- [ ] 제출 완료 화면 스크린샷 → `docs/submission-proof-2026-12-15.png`
-- [ ] 로그아웃 상태에서 저장소·README 렌더 확인(README의 트랜잭션 링크 1개 클릭)
-- [ ] `orbit verify .orbit/receipts/INV-2026-0001.receipt.json` → `VERIFIED` 재확인
+- [x] BUIDL 페이지 URL 저장 → <https://dorahacks.io/build/54546> (상태: under review)
+- [x] 제출 완료 화면 스크린샷 → `docs/submission-proof-2026-12-15.png`
+- [x] 로그아웃 상태에서 저장소·README 렌더 확인(raw README 200, stellar.expert 트랜잭션 링크 200)
+- [x] `orbit verify .orbit/receipts/INV-2026-0001.receipt.json` → `VERIFIED` 재확인
+
+이번 제출 실행: `2026-12-14T22:40:54Z` 시작, 대표 해시
+`d8b00b121c4d86bf8f2ac7991ae006fc69a5dcc51d4a2961a5e612de0cc48a43`
+(ledger 6252886, Horizon `successful: true`). 커밋 `e0046d8`.
+테스트는 85개 통과 — `test_overdue`가 로컬 날짜를 쓰던 시간대 의존 결함을 UTC 기준으로 고쳤다.
 
 ## 4. 수상 시 필요 (미리 준비할 것)
 
