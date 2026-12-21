@@ -303,3 +303,7 @@ LICENSE          MIT
 ## Licence
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+Built by **Gyubin Hwang** ([@gyubinh001](https://github.com/gyubinh001)). Other work: the free [Release Confidence CLI](https://github.com/gyubinh001/release-confidence-cli) and the [Release Confidence Kit](https://gyubinh.gumroad.com/l/release-confidence-kit).
