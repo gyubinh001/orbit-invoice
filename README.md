@@ -174,7 +174,10 @@ Requirements: Python 3.11+, internet access to Horizon (public testnet).
 git clone https://github.com/gyubinh001/orbit-invoice.git
 cd orbit-invoice
 python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt      # includes pytest, so the test command below works as-is
+
+# 0) the offline test suite (85 tests, no network)
+python3 -m pytest -q
 
 # 1) the whole flow on testnet, in one command (~20 s)
 python3 -m orbit demo

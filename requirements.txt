@@ -2,3 +2,4 @@ stellar-sdk==17.0.2
 requests>=2.31
 qrcode>=7.4
 pillow>=10.0
+pytest>=8.0
